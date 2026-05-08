@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hinde Classes Quiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Inter',sans-serif;
+background:#f5f5f7;
+margin:0;
+}
+
+header{
+background:#111827;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.tabs{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+padding:15px;
+background:#fff;
+}
+
+.tab{
+padding:10px 15px;
+border-radius:10px;
+border:1px solid #ddd;
+cursor:pointer;
+}
+
+.tab.active{
+background:#111827;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.question{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.option{
+padding:10px;
+margin:6px 0;
+border-radius:8px;
+border:1px solid #ccc;
+cursor:pointer;
+}
+
+.correct{
+background:#d1fae5;
+border-color:#10b981;
+}
+
+.wrong{
+background:#fee2e2;
+border-color:#ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Hinde Classes Quiz</h1>
+<p>DPP 01 – 08</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="container" id="quiz"></div>
+
+<script>
+
+const questions = [
+
+/* ================= DPP 1 ================= */
+{dpp:1,q:"240,120,60,?,15",options:["20","15","30","10"],answer:2},
+{dpp:1,q:"25,50,30,45,35,40,?",options:["45","35","40","11"],answer:2},
+{dpp:1,q:"0,6,24,60,120,210,?",options:["290","240","504","336"],answer:3},
+{dpp:1,q:"0,4,6,3,7,9,6,?,12",options:["14","8","10","11"],answer:2},
+{dpp:1,q:"19,2,38,3,114,4,?",options:["228","256","352","456"],answer:3},
+{dpp:1,q:"4,6,12,14,28,30,?",options:["32","60","62","64"],answer:1},
+{dpp:1,q:"1,3,3,6,7,9,?,12,21",options:["10","11","12","13"],answer:3},
+{dpp:1,q:"11,13,17,19,23,25,?",options:["26","27","29","37"],answer:2},
+{dpp:1,q:"120,99,80,63,48,?",options:["35","38","39","40"],answer:0},
+{dpp:1,q:"28,33,31,36,?,39",options:["32","34","38","40"],answer:1},
+
+/* ================= DPP 2 ================= */
+{dpp:2,q:"DF,GJ,KM,NQ,RT,?",options:["UX","EI","UV","XY"],answer:0},
+{dpp:2,q:"R,U,X,A,D,?",options:["F","G","H","I"],answer:1},
+{dpp:2,q:"T,R,P,N,L,?,?",options:["J,G","J,H","K,H","K,I"],answer:1},
+{dpp:2,q:"H,I,K,N,?",options:["O","Q","R","S"],answer:2},
+{dpp:2,q:"AI,BJ,CK,?",options:["DL","DM","GH","LM"],answer:0},
+
+/* ================= DPP 3 ================= */
+{dpp:3,q:"FRIDAY→JOMAEV,LETTER?",options:["PIXQBO","PIXXIV","HQXBV","PBXQIO"],answer:3},
+{dpp:3,q:"ROUTINE→VMRGFLI,CRUELTY?",options:["VPVCZRL","VPCVZRL","WPCVZRL","BGOVFIX"],answer:3},
+
+/* ================= DPP 4 ================= */
+{dpp:4,q:"SPHERE→EREHPS,EXHIBITION?",options:["NOTITBIHXE","NOITIDIHXE","NOITIBIHWE","NOITIBIHXE"],answer:3},
+
+/* ================= DPP 5 ================= */
+{dpp:5,q:"10+10÷10-10×10=10",options:["+ & -","+ & ×","÷ & ×","+ & ÷"],answer:1},
+
+/* ================= DPP 6 ================= */
+{dpp:6,q:"(2–15÷18)×8+6=?",options:["8","4","2","0"],answer:3},
+
+/* ================= DPP 7 ================= */
+{dpp:7,q:"Facing North, left hand?",options:["East","West","North","South"],answer:1},
+
+/* ================= DPP 8 ================= */
+{dpp:8,q:"Headstand facing South → right hand?",options:["East","West","North","South"],answer:0}
+
+];
+
+// TABS
+const tabs=document.getElementById("tabs");
+for(let i=1;i<=8;i++){
+let t=document.createElement("div");
+t.className="tab"+(i===1?" active":"");
+t.innerText="DPP "+(i<10?"0"+i:i);
+t.onclick=()=>showDPP(i,t);
+tabs.appendChild(t);
+}
+
+const quiz=document.getElementById("quiz");
+let current=1;
+
+function showDPP(num,tab){
+current=num;
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+tab.classList.add("active");
+render();
+}
+
+function render(){
+quiz.innerHTML="";
+let data=questions.filter(q=>q.dpp===current);
+
+data.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+
+let html=`<b>Q${i+1}. ${q.q}</b>`;
+
+q.options.forEach((opt,index)=>{
+html+=`<div class="option" onclick="check(this,${index},${q.answer})">${opt}</div>`;
+});
+
+div.innerHTML=html;
+quiz.appendChild(div);
+});
+}
+
+function check(el,selected,correct){
+let opts=el.parentElement.querySelectorAll(".option");
+
+opts.forEach(o=>o.onclick=null);
+
+if(selected===correct){
+el.classList.add("correct");
+}else{
+el.classList.add("wrong");
+opts[correct].classList.add("correct");
+}
+}
+
+render();
+
+</script>
+
+</body>
+</html>
