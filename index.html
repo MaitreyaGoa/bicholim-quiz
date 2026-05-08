@@ -1,104 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Class 10 GK Mega Quiz</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Wheels Summer Quiz By Namrata</title>
 
 <style>
-    body{
-        font-family: Arial, sans-serif;
-        background:#f4f6f9;
-        margin:0;
-        padding:20px;
-    }
 
-    h1{
-        text-align:center;
-        color:#222;
-    }
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
 
-    .section{
-        background:white;
-        margin:15px 0;
-        border-radius:10px;
-        overflow:hidden;
-        box-shadow:0 2px 6px rgba(0,0,0,0.1);
-    }
+h1{
+    text-align:center;
+    color:#222;
+    margin-bottom:30px;
+}
 
-    .section-title{
-        background:#1e88e5;
-        color:white;
-        padding:15px;
-        cursor:pointer;
-        font-size:20px;
-        font-weight:bold;
-    }
+.section{
+    background:white;
+    margin-bottom:18px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.12);
+}
 
-    .question-grid{
-        display:none;
-        padding:15px;
-        gap:10px;
-        flex-wrap:wrap;
-    }
+.section-title{
+    background:#1565c0;
+    color:white;
+    padding:16px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
 
-    .question-btn{
-        width:55px;
-        height:55px;
-        border:none;
-        border-radius:8px;
-        background:#eceff1;
-        cursor:pointer;
-        font-weight:bold;
-        font-size:16px;
-    }
+.question-grid{
+    display:none;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px;
+}
 
-    .question-btn:hover{
-        background:#90caf9;
-    }
+.question-btn{
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:10px;
+    background:#eceff1;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
 
-    .quiz-box{
-        display:none;
-        margin-top:15px;
-        background:#fff;
-        padding:20px;
-        border-radius:10px;
-        box-shadow:0 2px 6px rgba(0,0,0,0.15);
-    }
+.question-btn:hover{
+    background:#90caf9;
+}
 
-    .question{
-        font-size:20px;
-        margin-bottom:15px;
-    }
+.quiz-box{
+    display:none;
+    margin-top:20px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
 
-    .option{
-        background:#f1f1f1;
-        padding:12px;
-        margin:8px 0;
-        border-radius:8px;
-        cursor:pointer;
-        transition:0.3s;
-    }
+.question{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color:#222;
+}
 
-    .option:hover{
-        background:#ddd;
-    }
+.option{
+    background:#f1f1f1;
+    padding:14px;
+    margin:10px 0;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:18px;
+}
 
-    .correct{
-        background:#4caf50 !important;
-        color:white;
-    }
+.option:hover{
+    background:#ddd;
+}
 
-    .wrong{
-        background:#e53935 !important;
-        color:white;
-    }
+.correct{
+    background:#43a047 !important;
+    color:white;
+}
+
+.wrong{
+    background:#e53935 !important;
+    color:white;
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>🎯 Class 10 General Knowledge Mega Quiz</h1>
+<h1>🔥 Hot Wheels Summer Quiz By Namrata 🔥</h1>
 
 <div id="sections"></div>
 
@@ -111,7 +118,6 @@
 
 const data = [
 
-/* SCIENCE 1-20 */
 {
 section:"Science",
 questions:[
@@ -164,61 +170,9 @@ answer:2
 q:"Which metal is liquid at room temperature?",
 options:["Iron","Mercury","Copper","Silver"],
 answer:1
-},
-{
-q:"Which part of the plant conducts photosynthesis?",
-options:["Root","Stem","Leaf","Flower"],
-answer:2
-},
-{
-q:"What is the chemical symbol of gold?",
-options:["Go","Ag","Au","Gd"],
-answer:2
-},
-{
-q:"Which gas is most abundant in Earth’s atmosphere?",
-options:["Oxygen","Nitrogen","Carbon Dioxide","Helium"],
-answer:1
-},
-{
-q:"What is the speed of light?",
-options:["3 × 10⁸ m/s","3 × 10⁶ m/s","3 × 10⁴ m/s","3 × 10² m/s"],
-answer:0
-},
-{
-q:"Which scientist discovered gravity?",
-options:["Einstein","Newton","Galileo","Edison"],
-answer:1
-},
-{
-q:"Which disease is caused by deficiency of insulin?",
-options:["Cancer","Diabetes","Malaria","Dengue"],
-answer:1
-},
-{
-q:"What is the largest organ in the human body?",
-options:["Liver","Brain","Skin","Heart"],
-answer:2
-},
-{
-q:"Which planet has rings around it?",
-options:["Earth","Mars","Saturn","Mercury"],
-answer:2
-},
-{
-q:"Which acid is present in lemon?",
-options:["Sulphuric Acid","Citric Acid","Nitric Acid","Hydrochloric Acid"],
-answer:1
-},
-{
-q:"Which instrument is used to measure temperature?",
-options:["Barometer","Hygrometer","Thermometer","Ammeter"],
-answer:2
 }
 ]
 },
-
-/* MATHS 21-30 */
 
 {
 section:"Mathematics",
@@ -247,36 +201,9 @@ answer:2
 q:"The perimeter of a square with side 5 cm is:",
 options:["10 cm","15 cm","20 cm","25 cm"],
 answer:2
-},
-{
-q:"What is the cube of 3?",
-options:["6","9","18","27"],
-answer:3
-},
-{
-q:"What is the value of 7²?",
-options:["14","21","49","56"],
-answer:2
-},
-{
-q:"How many sides does a hexagon have?",
-options:["5","6","7","8"],
-answer:1
-},
-{
-q:"What is the HCF of 12 and 18?",
-options:["2","3","6","9"],
-answer:2
-},
-{
-q:"What is the area of rectangle of length 8 cm and breadth 5 cm?",
-options:["13","20","40","80"],
-answer:2
 }
 ]
 },
-
-/* HISTORY */
 
 {
 section:"History & Civics",
@@ -309,8 +236,6 @@ answer:1
 ]
 },
 
-/* GEOGRAPHY */
-
 {
 section:"Geography",
 questions:[
@@ -342,8 +267,6 @@ answer:2
 ]
 },
 
-/* SPORTS */
-
 {
 section:"Sports",
 questions:[
@@ -374,8 +297,6 @@ answer:1
 }
 ]
 },
-
-/* COMPUTERS */
 
 {
 section:"Computers",
@@ -410,76 +331,74 @@ answer:2
 
 ];
 
-
-/* GENERATE UI */
-
 const container = document.getElementById("sections");
 const quizBox = document.getElementById("quizBox");
 const questionText = document.getElementById("questionText");
 const optionsDiv = document.getElementById("options");
 
-let globalCount = 1;
+let questionNumber = 1;
 
-data.forEach((sec,secIndex)=>{
+data.forEach((section)=>{
 
     const sectionDiv = document.createElement("div");
-    sectionDiv.className="section";
+    sectionDiv.className = "section";
 
     const title = document.createElement("div");
-    title.className="section-title";
-    title.innerText=sec.section;
+    title.className = "section-title";
+    title.innerText = section.section;
 
     const grid = document.createElement("div");
-    grid.className="question-grid";
+    grid.className = "question-grid";
 
-    title.onclick=()=>{
-        grid.style.display = grid.style.display==="flex" ? "none" : "flex";
-    }
+    title.onclick = () => {
+        grid.style.display = grid.style.display === "flex" ? "none" : "flex";
+    };
 
-    sec.questions.forEach((qObj,qIndex)=>{
+    section.questions.forEach((qObj)=>{
 
         const btn = document.createElement("button");
-        btn.className="question-btn";
-        btn.innerText=globalCount;
+        btn.className = "question-btn";
+        btn.innerText = questionNumber;
 
-        btn.onclick=()=>{
+        btn.onclick = ()=>{
 
-            quizBox.style.display="block";
+            quizBox.style.display = "block";
 
-            questionText.innerHTML=
-            "<b>Q"+globalCount+".</b> "+qObj.q;
+            questionText.innerHTML = qObj.q;
 
-            optionsDiv.innerHTML="";
+            optionsDiv.innerHTML = "";
 
             qObj.options.forEach((opt,optIndex)=>{
 
-                const optDiv=document.createElement("div");
-                optDiv.className="option";
-                optDiv.innerText=opt;
+                const option = document.createElement("div");
+                option.className = "option";
+                option.innerText = opt;
 
-                optDiv.onclick=()=>{
+                option.onclick = ()=>{
 
-                    const allOptions=document.querySelectorAll(".option");
+                    const allOptions = document.querySelectorAll(".option");
 
-                    allOptions.forEach(o=>o.style.pointerEvents="none");
+                    allOptions.forEach(o=>{
+                        o.style.pointerEvents="none";
+                    });
 
-                    if(optIndex===qObj.answer){
-                        optDiv.classList.add("correct");
+                    if(optIndex === qObj.answer){
+                        option.classList.add("correct");
                     }else{
-                        optDiv.classList.add("wrong");
+                        option.classList.add("wrong");
                         allOptions[qObj.answer].classList.add("correct");
                     }
 
                 };
 
-                optionsDiv.appendChild(optDiv);
+                optionsDiv.appendChild(option);
 
             });
 
         };
 
         grid.appendChild(btn);
-        globalCount++;
+        questionNumber++;
 
     });
 
